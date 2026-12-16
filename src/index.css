@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 24 100% 99%;
+    --foreground: 317 21% 26%;
+    --card: 0 0% 100%;
+    --card-foreground: 317 21% 26%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 317 21% 26%;
+    --primary: 346 61% 78%;
+    --primary-foreground: 317 21% 26%;
+    --secondary: 348 75% 94%;
+    --secondary-foreground: 317 21% 26%;
+    --muted: 340 27% 96%;
+    --muted-foreground: 318 4% 46%;
+    --accent: 259 76% 94%;
+    --accent-foreground: 317 21% 26%;
+    --destructive: 355 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 339 32% 91%;
+    --input: 339 32% 91%;
+    --ring: 346 61% 78%;
+    --chart-1: 346 61% 78%;
+    --chart-2: 259 60% 82%;
+    --chart-3: 24 100% 88%;
+    --chart-4: 158 35% 88%;
+    --chart-5: 317 21% 40%;
+    --radius: 1.1rem;
+    --font-heading: 'Fraunces', ui-serif, Georgia, serif;
+    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 317 21% 26%;
+    --sidebar-primary: 346 61% 78%;
+    --sidebar-primary-foreground: 317 21% 26%;
+    --sidebar-accent: 348 75% 94%;
+    --sidebar-accent-foreground: 317 21% 26%;
+    --sidebar-border: 339 32% 91%;
+    --sidebar-ring: 346 61% 78%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-plum font-body antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading text-plum;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background-color: #F7C8D0;
+    color: #503448;
+  }
+
+  :focus-visible {
+    outline: 2px solid #503448;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  input, textarea, select, button {
+    font: inherit;
+  }
+
+  /* content images: keep rounded corners on their wrapper */
+  [data-base44-image] {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .card-soft {
+    @apply rounded-[1.6rem] border border-border/80 bg-white shadow-soft;
+  }
+
+  .card-pastel {
+    @apply rounded-[1.6rem] border border-white/70 shadow-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-plum px-6 py-3 text-sm font-semibold text-cream transition
+      hover:bg-[#3f2739] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-55;
+    min-height: 48px;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-plum/15 bg-white px-6 py-3 text-sm font-semibold text-plum transition
+      hover:border-plum/35 hover:bg-blossom/50 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-55;
+    min-height: 48px;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-plum transition hover:bg-blossom/70;
+    min-height: 44px;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-ink;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-border bg-white px-4 py-3 text-[0.95rem] text-plum placeholder:text-ink/60
+      focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/30;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-plum;
+  }
+
+  .link-soft {
+    @apply font-semibold text-plum underline decoration-rose decoration-2 underline-offset-4 hover:decoration-plum;
+  }
+
+  .prose-cycora p {
+    @apply text-[0.98rem] leading-relaxed text-ink;
+  }
+
+  .prose-cycora strong {
+    @apply text-plum;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(80, 52, 72, 0.055) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
