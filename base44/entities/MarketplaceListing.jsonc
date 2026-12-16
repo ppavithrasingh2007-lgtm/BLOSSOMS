@@ -1,0 +1,114 @@
+{
+  "name": "MarketplaceListing",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product or initiative name"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category id from the marketplace category list"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short plain-English description"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Public image URL supplied by the submitter"
+    },
+    "provider_name": {
+      "type": "string",
+      "description": "Volunteer, organisation or business name"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "contact_public": {
+      "type": "boolean",
+      "description": "Submitter consent to display contact details publicly"
+    },
+    "link": {
+      "type": "string"
+    },
+    "price": {
+      "type": "string"
+    },
+    "price_type": {
+      "type": "string",
+      "enum": [
+        "free",
+        "paid",
+        "donation",
+        "community"
+      ]
+    },
+    "location": {
+      "type": "string"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "accessibility_notes": {
+      "type": "string"
+    },
+    "consent_permission": {
+      "type": "boolean"
+    },
+    "consent_accuracy": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "default": "pending"
+    },
+    "admin_note": {
+      "type": "string"
+    },
+    "report_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "description",
+    "status"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
